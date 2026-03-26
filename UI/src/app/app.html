@@ -1,0 +1,312 @@
+<style>
+  :host {
+    --bright-blue: oklch(51.01% 0.274 263.83);
+    --electric-violet: oklch(53.18% 0.28 296.97);
+    --french-violet: oklch(47.66% 0.246 305.88);
+    --vivid-pink: oklch(69.02% 0.277 332.77);
+    --hot-red: oklch(61.42% 0.238 15.34);
+    --orange-red: oklch(63.32% 0.24 31.68);
+
+    --gray-900: oklch(19.37% 0.006 300.98);
+    --gray-700: oklch(36.98% 0.014 302.71);
+    --gray-400: oklch(70.9% 0.015 304.04);
+
+    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+      180deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+      90deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --pill-accent: var(--bright-blue);
+
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  main {
+    width: 100%;
+    max-width: 98%;
+    margin: 0 auto;
+    height: 98vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    box-sizing: inherit;
+    position: relative;
+  }
+
+  .content {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .divider {
+    width: 1px;
+    background: var(--red-to-pink-to-purple-vertical-gradient);
+    margin-inline: 0.5rem;
+  }
+
+  .left-side, .right-side {
+    flex: 1;
+    max-width: 45%;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    gap: 1rem;
+  }
+
+  .add-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bright-blue);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .add-button:hover {
+    background: var(--electric-violet);
+  }
+
+  .confirm-button {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: none;
+    background: var(--french-violet);
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .confirm-button:hover {
+    background: var(--electric-violet);
+  }
+
+  .add-panel {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 2px dashed var(--bright-blue);
+    border-radius: 8px;
+    background: rgba(149, 189, 241, 0.1);
+    width: 100%;
+  }
+
+  .add-section {
+    flex: 1;
+    max-width: 45%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .add-section h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--gray-900);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-row input, .form-row select {
+    flex: 1;
+    padding: 0.4rem;
+    border: 1px solid var(--gray-400);
+    border-radius: 4px;
+  }
+
+  .form-row button {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    background: var(--bright-blue);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .form-row button:hover {
+    background: var(--electric-violet);
+  }
+
+  .new-items-grid {
+    overflow: auto;
+  }
+
+  .save-button {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    border: none;
+    background: var(--french-violet);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .save-button:hover {
+    background: var(--electric-violet);
+  }
+
+  .deleted-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--hot-red);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .deleted-button:hover {
+    background: var(--orange-red);
+  }
+
+  .deleted-panel {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 2px dashed var(--hot-red);
+    border-radius: 8px;
+    background: rgba(239, 83, 80, 0.1);
+    width: 100%;
+    max-height: 30vh;
+  }
+
+  .deleted-section {
+    flex: 1;
+    max-width: 45%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .deleted-section h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--hot-red);
+  }
+
+  .deleted-items-grid {
+    overflow: auto;
+    flex: 1;
+  }
+
+</style>
+
+<main class="main">
+  <div class="top-bar">
+    <button class="add-button" (click)="toggleAddPanel()" title="Aggiungi nuovi libri e autori">{{this.showAddPanel() ? "x" : "+"}}</button>
+    @if (showAddPanel() && (newBooks.length > 0 || newAuthors.length > 0)) {
+      <button class="confirm-button" (click)="confirmAdd()">Conferma</button>
+    }
+    @if (deletedBooks.length > 0 || deletedAuthors.length > 0) {
+      <button class="deleted-button" (click)="toggleDeletedPanel()" title="Mostra eliminati">{{this.showDeletedPanel() ? "x" : "🗑"}}</button>
+    }
+  </div>
+
+  @if (showAddPanel()) {
+    <div class="add-panel">
+      <div class="add-section">
+        <h3>Nuovi libri</h3>
+        <div class="form-row">
+          <input type="text" placeholder="ISBN" [(ngModel)]="newBookForm.ISBN">
+          <input type="text" placeholder="Title" [(ngModel)]="newBookForm.Title">
+          <select [(ngModel)]="newBookForm.Genre">
+            <option value="">-- Seleziona un genere --</option>
+            @for (genre of genreOptionsList(); track genre.key) {
+              <option [value]="genre.value">{{ genre.value }}</option>
+            }
+          </select>
+          <button (click)="addNewBook()">Aggiungi</button>
+        </div>
+        <div class="new-items-grid">
+          <app-grid-list [items]="newBooks" [entityType]="'book'" [showFilters]="false" [showIndexedColumns]="false" (rowDeleted)="removeAddingItem($event)"></app-grid-list>
+        </div>
+      </div>
+      <div class="divider" role="separator"></div>
+      <div class="add-section">
+        <h3>Nuovi autori</h3>
+        <div class="form-row">
+          <input type="text" placeholder="Name" [(ngModel)]="newAuthorForm.Name">
+          <input type="text" placeholder="Surname" [(ngModel)]="newAuthorForm.Surname">
+          <input type="text" placeholder="Pseudonym" [(ngModel)]="newAuthorForm.Pseudonym">
+          <button (click)="addNewAuthor()">Aggiungi</button>
+        </div>
+        <div class="new-items-grid">
+          <app-grid-list [items]="newAuthors" [entityType]="'author'" [showFilters]="false" (rowDeleted)="removeAddingItem($event)"></app-grid-list>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="content">
+    <div class="left-side">
+      <app-grid-list [items]="filteredBooks()" [entityType]="'book'" [editable]="true" [checkboxPosition]="'end'" (rowSelected)="selectRow($event)" (rowDeleted)="removeItem($event)"></app-grid-list>
+    </div>
+    <div class="divider" role="separator" aria-label="Divider"></div>
+    <div class="right-side">
+      <app-grid-list [items]="filteredAuthors()" [entityType]="'author'" [editable]="true" [checkboxPosition]="'start'" (rowSelected)="selectRow($event)" (rowDeleted)="removeItem($event)"></app-grid-list>
+    </div>
+  </div>
+
+  @if (showDeletedPanel()) {
+    <div class="deleted-panel">
+      <div class="deleted-section">
+        <h3>Libri eliminati</h3>
+        <div class="deleted-items-grid">
+          <app-grid-list [items]="filteredDeletedBooks()" [entityType]="'book'" [showFilters]="false" [showRestoreButton]="true" (rowRestored)="restoreItem($event)"></app-grid-list>
+        </div>
+      </div>
+      <div class="divider" role="separator"></div>
+      <div class="deleted-section">
+        <h3>Autori eliminati</h3>
+        <div class="deleted-items-grid">
+          <app-grid-list [items]="filteredDeletedAuthors()" [entityType]="'author'" [showFilters]="false" [showRestoreButton]="true" (rowRestored)="restoreItem($event)"></app-grid-list>
+        </div>
+      </div>
+    </div>
+  }
+
+  <button class="save-button" (click)="save()">Save</button>
+</main>
+<router-outlet />

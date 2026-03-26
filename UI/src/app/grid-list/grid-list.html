@@ -1,0 +1,190 @@
+<style>
+  .table-container {
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  th, td {
+    width: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 16px;
+  }
+
+  th.mat-mdc-header-cell {
+    font-weight: bold;
+    background-color: #95bdf1;
+    vertical-align: top;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    height: auto;
+  }
+
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .header-content span {
+    line-height: 1.2;
+  }
+
+  .filter-input {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+    box-sizing: border-box;
+  }
+
+  .mat-mdc-row .mat-mdc-cell {
+    border-bottom: 1px solid transparent;
+    border-top: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .mat-mdc-row:hover .mat-mdc-cell {
+    border-color: currentColor;
+  }
+
+  .mat-mdc-row.selected {
+    background-color: #e3f2fd;
+    font-weight: bold;
+  }
+
+  .delete-btn, .restore-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+  }
+
+  .delete-btn {
+    background: #ef5350;
+  }
+
+  .delete-btn:hover {
+    background: #c62828;
+  }
+
+  .restore-btn {
+    background: #66bb6a;
+  }
+
+  .restore-btn:hover {
+    background: #388e3c;
+  }
+
+  .mat-column-actions {
+    width: 50px;
+    text-align: center;
+  }
+
+  .select-column {
+    width: 40px;
+    text-align: center;
+  }
+
+  .editable-cell:not(.editing):hover {
+    background-color: #f5f5f5;
+    cursor: text;
+  }
+
+  .editable-cell.editing {
+    padding: 0 !important;
+  }
+
+  .edit-input {
+    width: 100%;
+    height: 100%;
+    padding: 8px 16px;
+    border: 2px solid #1976d2;
+    border-radius: 0;
+    font-size: inherit;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+  }
+</style>
+
+@if (getColumns().length > 0) {
+  <div class="table-container">
+    <table mat-table [dataSource]="filteredItems()" class="mat-elevation-z8">
+      <ng-container *ngFor="let col of getDisplayedColumns()" [matColumnDef]="col">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-content">
+            <span>{{ col }}</span>
+            @if (showFilters()) {
+              <input class="filter-input"
+                     [value]="getFilterValue(col)"
+                     (input)="updateFilter(col, $any($event.target).value)"
+                     placeholder="Filter...">
+            }
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let item"
+            [class.editable-cell]="editable() && isColumnEditable(col)"
+            [class.editing]="isCellEditing(item, col)"
+            (click)="startEditing(item, col, $event)">
+          @if (isCellEditing(item, col)) {
+            @if (isGenreColumn(col)) {
+              <select class="edit-input"
+                      [value]="editValue()"
+                      (change)="updateEditValue($any($event.target).value); saveEdit()"
+                      #editInput>
+                @for (genre of genreOptions(); track genre.key) {
+                  <option [value]="genre.value" [selected]="genre.value === editValue()">{{ genre.value }}</option>
+                }
+              </select>
+            } @else {
+              <input class="edit-input"
+                     [value]="editValue()"
+                     (input)="updateEditValue($any($event.target).value)"
+                     (blur)="saveEdit()"
+                     (keydown)="handleEditKeydown($event)"
+                     #editInput>
+            }
+          } @else {
+            {{ getDisplayedValue(item, col) }}
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let item">
+          @if (showRestoreButton()) {
+            <button class="restore-btn" (click)="restoreRow(item, $event)" title="Restore">↩</button>
+          } @else {
+            <button class="delete-btn" (click)="deleteRow(item, $event)" title="Remove">×</button>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef class="select-column"></th>
+        <td mat-cell *matCellDef="let item" class="select-column">
+          <input type="checkbox" [checked]="item === selectedRow()" (click)="selectRow(item); $event.stopPropagation()">
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="getColumns(); sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: getColumns()"
+          [class.selected]="row === selectedRow()"
+          (click)="selectRow(row)"></tr>
+    </table>
+  </div>
+}
